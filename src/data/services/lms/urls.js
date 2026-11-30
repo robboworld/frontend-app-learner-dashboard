@@ -14,6 +14,9 @@ const getRobboProgressApiUrl = () => (`${getApiUrl()}/learner_home/robbo_progres
 
 const event = () => `${getBaseUrl()}/event`;
 const courseUnenroll = () => `${getBaseUrl()}/change_enrollment`;
+const sendActivationEmail = () => `${getApiUrl()}/send_account_activation_email`;
+// Robbo: the unenroll survey (LMS robbo_unenroll).
+const unenrollSurvey = () => `${getApiUrl()}/robbo/v1/unenroll-survey`;
 const updateEmailSettings = () => `${getApiUrl()}/change_email_settings`;
 const entitlementEnrollment = (uuid) => `${getApiUrl()}/entitlements/v1/entitlements/${uuid}/enrollments`;
 
@@ -41,5 +44,7 @@ export default StrictDict({
   getRobboProgressApiUrl,
   learningMfeUrl,
   programsUrl,
+  sendActivationEmail,
+  unenrollSurvey,
   updateEmailSettings,
 });

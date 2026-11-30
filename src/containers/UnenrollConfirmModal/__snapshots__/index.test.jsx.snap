@@ -5,7 +5,7 @@ exports[`UnenrollConfirmModal component snapshot: modalStates.confirm 1`] = `
   hasCloseButton={false}
   isFullscreenOnMobile={false}
   isOpen={true}
-  onClose={[MockFunction utils.nullMethod]}
+  onClose={[MockFunction hooks.close]}
   title=""
 >
   <div
@@ -77,7 +77,7 @@ exports[`UnenrollConfirmModal component snapshot: modalStates.reason, should be 
   hasCloseButton={false}
   isFullscreenOnMobile={true}
   isOpen={true}
-  onClose={[MockFunction utils.nullMethod]}
+  onClose={[MockFunction hooks.close]}
   title=""
 >
   <div
@@ -89,6 +89,7 @@ exports[`UnenrollConfirmModal component snapshot: modalStates.reason, should be 
     }
   >
     <ReasonPane
+      handleClose={[MockFunction hooks.close]}
       reason={
         {
           "isSkipped": false,

@@ -67,14 +67,24 @@ exports[`UnenrollConfirmModal ReasonPane snapshot 1`] = `
     <Form.Radio
       value="custom"
     >
-      <Form.Control
-        onChange={[MockFunction props.reason.customOption.onChange]}
-        placeholder="Other"
-        value="props.reason.customOption.value"
-      />
+      Other
     </Form.Radio>
   </Form.RadioSet>
-  <ActionRow>
+  <p
+    className="unenroll-reason-note small mt-3 mb-0"
+  >
+    We save only the reason you choose, without your name.
+  </p>
+  <Stack
+    className="unenroll-reason-actions mt-3"
+    gap={2}
+  >
+    <Button
+      disabled={false}
+      onClick={[MockFunction props.reason.handleSubmit]}
+    >
+      Submit reason
+    </Button>
     <Button
       onClick={[MockFunction props.reason.handleSkip]}
       variant="tertiary"
@@ -82,12 +92,12 @@ exports[`UnenrollConfirmModal ReasonPane snapshot 1`] = `
       Skip survey
     </Button>
     <Button
-      disabled={false}
-      onClick={[MockFunction props.reason.handleSubmit]}
+      onClick={[MockFunction props.handleClose]}
+      variant="outline-primary"
     >
-      Submit reason
+      Never mind
     </Button>
-  </ActionRow>
+  </Stack>
 </Fragment>
 `;
 
@@ -158,14 +168,24 @@ exports[`UnenrollConfirmModal ReasonPane snapshot: no reason provided 1`] = `
     <Form.Radio
       value="custom"
     >
-      <Form.Control
-        onChange={[MockFunction props.reason.customOption.onChange]}
-        placeholder="Other"
-        value="props.reason.customOption.value"
-      />
+      Other
     </Form.Radio>
   </Form.RadioSet>
-  <ActionRow>
+  <p
+    className="unenroll-reason-note small mt-3 mb-0"
+  >
+    We save only the reason you choose, without your name.
+  </p>
+  <Stack
+    className="unenroll-reason-actions mt-3"
+    gap={2}
+  >
+    <Button
+      disabled={false}
+      onClick={[MockFunction props.reason.handleSubmit]}
+    >
+      Submit reason
+    </Button>
     <Button
       onClick={[MockFunction props.reason.handleSkip]}
       variant="tertiary"
@@ -173,11 +193,11 @@ exports[`UnenrollConfirmModal ReasonPane snapshot: no reason provided 1`] = `
       Skip survey
     </Button>
     <Button
-      disabled={false}
-      onClick={[MockFunction props.reason.handleSubmit]}
+      onClick={[MockFunction props.handleClose]}
+      variant="outline-primary"
     >
-      Submit reason
+      Never mind
     </Button>
-  </ActionRow>
+  </Stack>
 </Fragment>
 `;

@@ -8,19 +8,21 @@ $robbo-course-card-collapsed-max: map-get($grid-breakpoints, md) - 0.02px;
 $robbo-course-card-stacked-menu-size: 2.75rem; // Paragon btn-icon-md (44px)
 $robbo-course-card-stacked-padding: map-get($spacers, 3);
 $robbo-course-card-stacked-gap: map-get($spacers, 2);
-$robbo-course-card-max-height: 14rem; // caps desktop row + stacked image
+$robbo-course-card-image-max-height: 14rem; // caps the stacked image
 $robbo-course-card-desktop-padding: map-get($spacers, 3);
 $robbo-course-card-desktop-padding-top: map-get($spacers, 2\.5);
 $robbo-course-card-desktop-image-ratio: math.div(16, 9);
 $robbo-course-card-desktop-image-width: 18.75rem; // 300px — match LMS catalog thumbnail cap
+// The text sets the row height (long titles, several banners); the cover only guarantees a 16:9 frame.
+$robbo-course-card-desktop-min-height: math.div($robbo-course-card-desktop-image-width, $robbo-course-card-desktop-image-ratio);
 
 .course-card {
   // Image frame tokens (overridable from Tutor / extra CSS on .course-card).
   --robbo-course-card-image-radius: #{$card-image-border-radius};
-  --robbo-course-card-max-height: #{$robbo-course-card-max-height};
+  --robbo-course-card-desktop-min-height: #{$robbo-course-card-desktop-min-height};
   --robbo-course-card-desktop-padding: #{$robbo-course-card-desktop-padding};
   --robbo-course-card-desktop-padding-top: #{$robbo-course-card-desktop-padding-top};
-  --robbo-course-card-image-max-height: var(--robbo-course-card-max-height);
+  --robbo-course-card-image-max-height: #{$robbo-course-card-image-max-height};
   --robbo-course-card-stacked-padding: #{$robbo-course-card-stacked-padding};
   --robbo-course-card-stacked-gap: #{$robbo-course-card-stacked-gap};
   --robbo-course-card-stacked-image-radius: var(--robbo-course-card-image-radius);
@@ -61,33 +63,30 @@ $robbo-course-card-desktop-image-width: 18.75rem; // 300px — match LMS catalog
 
     .course-card-main.d-flex {
       align-items: stretch;
-      max-height: var(--robbo-course-card-max-height);
+      min-height: var(--robbo-course-card-desktop-min-height);
 
       > .pgn__card-wrapper-image-cap.horizontal {
-        align-items: stretch;
         align-self: stretch;
-        display: flex;
         flex: 0 0 $robbo-course-card-desktop-image-width;
-        flex-shrink: 0;
-        height: 100%;
-        justify-content: center;
+        max-height: none;
         max-width: $robbo-course-card-desktop-image-width;
         min-height: 0;
         min-width: $robbo-course-card-desktop-image-width;
         overflow: hidden;
+        position: relative;
         width: $robbo-course-card-desktop-image-width;
 
+        // Out of flow: a tall cover must not stretch the card, the cover fills the row instead.
         .pgn__card-image-cap {
           border-radius: $card-image-border-radius 0 0 $card-image-border-radius;
           display: block;
-          flex: 1 1 auto;
           height: 100%;
-          max-height: 100%;
+          inset: 0;
+          max-height: none;
           max-width: 100%;
-          min-height: 0;
-          min-width: 0;
           object-fit: cover;
           object-position: center;
+          position: absolute;
           width: 100%;
 
           &.course-card-image-cap--placeholder {
@@ -102,7 +101,6 @@ $robbo-course-card-desktop-image-width: 18.75rem; // 300px — match LMS catalog
         flex: 1;
         flex-direction: column;
         justify-content: flex-start;
-        max-height: var(--robbo-course-card-max-height);
         min-height: 0;
         min-width: 0;
         padding: var(--robbo-course-card-desktop-padding-top)

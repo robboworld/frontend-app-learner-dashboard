@@ -11,7 +11,6 @@ import track from 'tracking';
 import * as module from './reasons';
 
 export const state = StrictDict({
-  customOption: (val) => React.useState(val), // eslint-disable-line
   isSkipped: (val) => React.useState(val), // eslint-disable-line
   selectedReason: (val) => React.useState(val), // eslint-disable-line
   isSubmitted: (val) => React.useState(val), //eslint-disable-line
@@ -22,8 +21,6 @@ export const useUnenrollReasons = ({
 }) => {
   // The selected option element from the menu
   const [selectedReason, setSelectedReason] = module.state.selectedReason(null);
-  // Custom option element entry value
-  const [customOption, setCustomOption] = module.state.customOption('');
 
   // Did the user choose to skip selecting a reason?
   const [isSkipped, setIsSkipped] = module.state.isSkipped(false);
@@ -32,21 +29,21 @@ export const useUnenrollReasons = ({
 
   const { isEntitlement } = reduxHooks.useCardEntitlementData(cardId);
 
-  const submittedReason = selectedReason === 'custom' ? customOption : selectedReason;
-  const hasReason = ![null, ''].includes(submittedReason);
+  // Robbo: only the option is sent and saved, «Other» has no text of its own.
+  const hasReason = selectedReason !== null;
 
   const handleTrackReasons = reduxHooks.useTrackCourseEvent(
     track.engagement.unenrollReason,
     cardId,
-    submittedReason,
+    selectedReason,
     isEntitlement,
   );
 
+  const sendReason = apiHooks.useSendUnenrollReason(cardId);
   const unenrollFromCourse = apiHooks.useUnenrollFromCourse(cardId);
 
   const handleClear = () => {
     setSelectedReason(null);
-    setCustomOption('');
     setIsSkipped(false);
     setIsSubmitted(false);
   };
@@ -58,15 +55,14 @@ export const useUnenrollReasons = ({
 
   const handleSubmit = (e) => {
     handleTrackReasons(e);
+    sendReason(selectedReason);
     setIsSubmitted(true);
     unenrollFromCourse();
   };
 
-  const handleCustomOptionChange = utilHooks.useValueCallback(setCustomOption);
   const handleSelectOption = utilHooks.useValueCallback(setSelectedReason);
 
   return {
-    customOption: { value: customOption, onChange: handleCustomOptionChange },
     handleClear,
     handleSkip,
     handleSubmit,
@@ -74,6 +70,5 @@ export const useUnenrollReasons = ({
     isSkipped,
     isSubmitted,
     selectOption: handleSelectOption,
-    submittedReason,
   };
 };

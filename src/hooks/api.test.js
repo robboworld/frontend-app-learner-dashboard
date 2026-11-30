@@ -17,6 +17,7 @@ jest.mock('data/services/lms/api', () => ({
   initializeList: jest.fn(),
   loadRobboProgress: jest.fn(),
   updateEntitlementEnrollment: jest.fn(),
+  sendUnenrollReason: jest.fn(),
   unenrollFromCourse: jest.fn(),
   deleteEntitlementEnrollment: jest.fn(),
   updateEmailSettings: jest.fn(),
@@ -204,6 +205,15 @@ describe('api hooks', () => {
       it('calls unenrollFromCourse api method with courseId', () => {
         hook.action();
         expect(api.unenrollFromCourse).toHaveBeenCalledWith({ courseId });
+      });
+    });
+
+    describe('useSendUnenrollReason', () => {
+      it('sends the answer with courseId; a failure stays silent', async () => {
+        api.sendUnenrollReason.mockReturnValueOnce(Promise.reject(new Error('503')));
+        const send = apiHooks.useSendUnenrollReason(cardId);
+        await expect(send('time')).resolves.toBeUndefined();
+        expect(api.sendUnenrollReason).toHaveBeenCalledWith({ courseId, reason: 'time' });
       });
     });
 

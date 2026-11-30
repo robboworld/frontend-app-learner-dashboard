@@ -46,6 +46,15 @@ export const updateEmailSettings = ({ courseId, enable }) => post(
   { [apiKeys.courseId]: courseId, ...(enable && enableEmailsAction) },
 );
 
+// Robbo: the activation email once more (the LMS sends it only to accounts not activated yet).
+export const sendActivationEmail = () => post(urls.sendActivationEmail(), {});
+
+// Robbo: the reason from the unenroll survey, saved without the learner's name.
+export const sendUnenrollReason = ({ courseId, reason }) => post(
+  urls.unenrollSurvey(),
+  { [apiKeys.courseId]: courseId, reason },
+);
+
 export const unenrollFromCourse = ({ courseId }) => post(
   urls.courseUnenroll(),
   { [apiKeys.courseId]: courseId, ...unenrollmentAction },
@@ -76,6 +85,8 @@ export const createCreditRequest = ({ providerId, courseId, username }) => post(
 export default {
   initializeList,
   loadRobboProgress,
+  sendActivationEmail,
+  sendUnenrollReason,
   unenrollFromCourse,
   updateEmailSettings,
   updateEntitlementEnrollment,

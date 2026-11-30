@@ -130,6 +130,7 @@ jest.mock('@openedx/paragon', () => jest.requireActual('testUtils').mockNestedCo
   },
   Row: 'Row',
   Sheet: 'Sheet',
+  Stack: 'Stack',
   StatefulButton: 'StatefulButton',
   TextFilter: 'TextFilter',
   Truncate: 'Truncate',

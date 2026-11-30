@@ -12,6 +12,7 @@ import { useIntl } from '@edx/frontend-platform/i18n';
 import confirmEmailSVG from 'assets/confirm-email.svg';
 import messages from './messages';
 import './ConfirmEmailBanner.scss';
+import ResendActivationEmail from './ResendActivationEmail';
 import useConfirmEmailBannerData from './hooks';
 
 export const ConfirmEmailBanner = () => {
@@ -43,6 +44,8 @@ export const ConfirmEmailBanner = () => {
             >
               {formatMessage(messages.confirmEmailBannerConfirmNow)}
             </Button><span className="confirm-email-banner-suffix">{formatMessage(messages.confirmEmailBannerSuffix)}</span>
+            {' '}
+            <ResendActivationEmail />
           </span>
         </PageBanner>
       </div>

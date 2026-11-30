@@ -32,6 +32,11 @@ const messages = defineMessages({
     description: 'Submit action for unenroll reason modal',
     defaultMessage: 'Submit reason',
   },
+  reasonNote: {
+    id: 'robbo.unenrollSurvey.note',
+    description: 'Robbo unenroll survey: what is saved',
+    defaultMessage: 'We save only the reason you choose, without your name.',
+  },
   finishHeading: {
     id: 'learner-dash.unenrollConfirm.confirm.finish.heading',
     description: 'Heading for unenroll finish modal',

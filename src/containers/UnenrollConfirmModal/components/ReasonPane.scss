@@ -1,0 +1,25 @@
+// Copyright (C) 2026 Robbo <https://robbo.ru>
+// SPDX-License-Identifier: AGPL-3.0-only
+// Part of the Robbo Open edX MFE overrides. See NOTICE at repository root.
+
+@import "../../../sass/robbo-brand-tokens";
+
+// The dialog is a portal outside the dashboard styles: without this the stock Paragon navy shows.
+.unenroll-reason-actions .btn-outline-primary {
+  background-color: $robbo-brand-white;
+  border-color: $robbo-brand-primary;
+  color: $robbo-brand-primary-dark;
+
+  &:hover,
+  &:focus {
+    background-color: $robbo-ui-primary-light;
+    border-color: $robbo-brand-primary-dark;
+    color: $robbo-brand-primary-dark;
+  }
+
+  &:active {
+    background-color: $robbo-ui-primary-light-pressed !important;
+    border-color: $robbo-brand-primary-dark !important;
+    color: $robbo-brand-primary-dark !important;
+  }
+}

@@ -28,6 +28,8 @@ exports[`ConfirmEmailBanner snapshot Show on unverified 1`] = `
         >
           . If you do not see the message in your inbox, check your spam folder.
         </span>
+         
+        <ResendActivationEmail />
       </span>
     </PageBanner>
   </div>

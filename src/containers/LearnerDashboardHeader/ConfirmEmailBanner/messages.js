@@ -16,6 +16,26 @@ const messages = defineMessages({
     description: 'Robbo confirm-email banner text after the action link (starts with punctuation)',
     defaultMessage: '. If you do not see the message in your inbox, check your spam folder.',
   },
+  resendButton: {
+    id: 'robbo.confirmEmailBanner.resend',
+    description: 'Robbo confirm-email banner: button that sends the activation email again',
+    defaultMessage: 'Send the email again',
+  },
+  resendSending: {
+    id: 'robbo.confirmEmailBanner.resendSending',
+    description: 'Robbo confirm-email banner: the activation email is being sent',
+    defaultMessage: 'Sending…',
+  },
+  resendSent: {
+    id: 'robbo.confirmEmailBanner.resendSent',
+    description: 'Robbo confirm-email banner: the activation email was sent again',
+    defaultMessage: 'Sent. It usually arrives in a couple of minutes.',
+  },
+  resendError: {
+    id: 'robbo.confirmEmailBanner.resendError',
+    description: 'Robbo confirm-email banner: the activation email was not sent',
+    defaultMessage: 'The email was not sent. Try again in a minute.',
+  },
   verifiedConfirmEmailButton: {
     id: 'leanerDashboard.verifiedConfirmEmailButton',
     description: 'Button for verified confirming email',

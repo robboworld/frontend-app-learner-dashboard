@@ -25,10 +25,13 @@ export const UnenrollConfirmModal = ({
     modalState,
   } = useUnenrollData({ closeModal, cardId });
   const showFullscreen = modalState === modalStates.reason;
+  // Until the enrollment is cancelled, Esc or a click outside keeps it; after that only the button
+  // closes the window: it also refreshes the list.
+  const handleModalClose = modalState === modalStates.finished ? nullMethod : close;
   return (
     <ModalDialog
       isOpen={show}
-      onClose={nullMethod}
+      onClose={handleModalClose}
       hasCloseButton={false}
       isFullscreenOnMobile={showFullscreen}
       title=""
@@ -44,7 +47,7 @@ export const UnenrollConfirmModal = ({
           <FinishedPane handleClose={closeAndRefresh} gaveReason={!reason.isSkipped} />
         )}
         {(modalState === modalStates.reason) && (
-          <ReasonPane reason={reason} />
+          <ReasonPane handleClose={close} reason={reason} />
         )}
       </div>
     </ModalDialog>

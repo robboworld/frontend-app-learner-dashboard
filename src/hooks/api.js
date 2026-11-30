@@ -95,6 +95,12 @@ export const useUnenrollFromCourse = (cardId) => {
   );
 };
 
+// Robbo: a lost answer must not keep the learner in the course, so a failure stays silent.
+export const useSendUnenrollReason = (cardId) => {
+  const { courseId } = useCardCourseRunData(cardId);
+  return (reason) => api.sendUnenrollReason({ courseId, reason }).catch(() => {});
+};
+
 export const useMasqueradeAs = () => {
   const loadData = useLoadData();
   const loadRobboProgress = module.useLoadRobboProgress();

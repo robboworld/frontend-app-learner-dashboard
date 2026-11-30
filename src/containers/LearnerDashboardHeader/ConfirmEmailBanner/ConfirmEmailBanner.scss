@@ -25,6 +25,20 @@
     padding-left: 0;
   }
 
+  .confirm-email-resend-button {
+    color: inherit !important;
+    font-weight: 600;
+    text-decoration: underline !important;
+
+    &:disabled {
+      opacity: 0.6;
+    }
+  }
+
+  .confirm-email-resend-status:not(:empty) {
+    margin-left: 0.5rem;
+  }
+
   button[class*="dismiss"],
   [class*="dismiss"] {
     right: 0.75rem;

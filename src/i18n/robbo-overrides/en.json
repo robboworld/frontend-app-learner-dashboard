@@ -34,5 +34,12 @@
   "robbo.cardPreview.note": "Only you can see this block.",
   "robbo.cardPreview.catalogLink": "View in the catalog",
   "robbo.cardPreview.studioLink": "Back to the course editor",
-  "robbo.cardPreview.exitLink": "Close preview"
+  "robbo.cardPreview.exitLink": "Close preview",
+  "robbo.confirmEmailBanner.resend": "Send the email again",
+  "robbo.confirmEmailBanner.resendSending": "Sending…",
+  "robbo.confirmEmailBanner.resendSent": "Sent. It usually arrives in a couple of minutes.",
+  "robbo.confirmEmailBanner.resendError": "The email was not sent. Try again in a minute.",
+  "learner-dash.unenrollConfirm.confirm.reason.submit": "Submit and unenroll",
+  "learner-dash.unenrollConfirm.confirm.reason.skip": "Unenroll without answering",
+  "robbo.unenrollSurvey.note": "We save only the reason you choose, without your name."
 }

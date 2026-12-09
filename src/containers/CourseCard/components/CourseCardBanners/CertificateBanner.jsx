@@ -1,4 +1,5 @@
 /* eslint-disable max-len */
+// Modifications Copyright (C) 2026 Robbo. See NOTICE at repository root.
 import React from 'react';
 import PropTypes from 'prop-types';
 
@@ -20,7 +21,11 @@ export const CertificateBanner = ({ cardId }) => {
     isVerified,
   } = reduxHooks.useCardEnrollmentData(cardId);
   const { isPassing } = reduxHooks.useCardGradeData(cardId);
-  const { isArchived, minPassingGrade, progressUrl, homeUrl } = reduxHooks.useCardCourseRunData(cardId);
+  const {
+    isArchived, minPassingGrade, progressUrl, homeUrl, progress,
+  } = reduxHooks.useCardCourseRunData(cardId);
+  // Robbo progress (completed units): 100% done but not passing reads as «stuck» without a hint.
+  const isAllContentDone = !!progress && progress.totalCount > 0 && progress.completedCount >= progress.totalCount;
   const { supportEmail, billingEmail } = reduxHooks.usePlatformSettingsData();
   const { formatMessage } = useIntl();
   const formatDate = useFormatDate();
@@ -66,7 +71,33 @@ export const CertificateBanner = ({ cardId }) => {
       </Banner>
     );
   }
+  // An earned certificate that opens later (certificate display behaviour «end_with_date») comes
+  // before the passing check: imported or manually issued certificates can have isPassing false,
+  // and the learner then saw «grade needed to pass» instead of the date the certificate opens.
+  if (certificate.isEarnedButUnavailable) {
+    return (
+      <Banner>
+        {formatMessage(
+          messages.gradeAndCertReadyAfter,
+          { availableDate: formatDate(certificate.availableDate) },
+        )}
+      </Banner>
+    );
+  }
   if (!isPassing) {
+    if (isAllContentDone && !isArchived) {
+      return (
+        <Banner variant="warning">
+          {formatMessage(messages.allDoneNotPassing, { minPassingGrade })}
+          {progressUrl && (
+            <>
+              {'  '}
+              <Hyperlink isInline destination={progressUrl}>{formatMessage(messages.viewGrades)}</Hyperlink>
+            </>
+          )}
+        </Banner>
+      );
+    }
     if (isAudit) {
       return (
         <Banner>
@@ -86,16 +117,6 @@ export const CertificateBanner = ({ cardId }) => {
     return (
       <Banner variant="warning">
         {formatMessage(messages.certMinGrade, { minPassingGrade })}
-      </Banner>
-    );
-  }
-  if (certificate.isEarnedButUnavailable) {
-    return (
-      <Banner>
-        {formatMessage(
-          messages.gradeAndCertReadyAfter,
-          { availableDate: formatDate(certificate.availableDate) },
-        )}
       </Banner>
     );
   }

@@ -45,5 +45,6 @@
   "robbo.confirmEmailBanner.resendError": "The email was not sent. Try again in a minute.",
   "learner-dash.unenrollConfirm.confirm.reason.submit": "Submit and unenroll",
   "learner-dash.unenrollConfirm.confirm.reason.skip": "Unenroll without answering",
-  "robbo.unenrollSurvey.note": "We save only the reason you choose, without your name."
+  "robbo.unenrollSurvey.note": "We save only the reason you choose, without your name.",
+  "robbo.courseCard.banners.allDoneNotPassing": "All activities are done, but your grade is still below the {minPassingGrade}% needed to pass."
 }

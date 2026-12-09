@@ -15,6 +15,8 @@ jest.mock('hooks', () => ({
     useCardCourseRunData: jest.fn(),
     useCardEnrollmentData: jest.fn(),
     useCardEntitlementData: jest.fn(),
+    useCardGradeData: jest.fn(),
+    useCardCertificateData: jest.fn(),
     useMasqueradeData: jest.fn(),
   },
 }));
@@ -38,10 +40,14 @@ describe('CourseCardActions', () => {
     isVerified = false,
     hasStarted = false,
     isMasquerading = false,
+    isPassing = false,
+    isEarned = false,
   } = {}) => {
     reduxHooks.useCardEntitlementData.mockReturnValueOnce({ isEntitlement, isFulfilled });
     reduxHooks.useCardCourseRunData.mockReturnValueOnce({ isArchived });
     reduxHooks.useCardEnrollmentData.mockReturnValueOnce({ isExecEd2UCourse, isVerified, hasStarted });
+    reduxHooks.useCardGradeData.mockReturnValueOnce({ isPassing });
+    reduxHooks.useCardCertificateData.mockReturnValueOnce({ isEarned });
     reduxHooks.useMasqueradeData.mockReturnValueOnce({ isMasquerading });
   };
   const render = () => {
@@ -82,6 +88,17 @@ describe('CourseCardActions', () => {
           render();
           expect(el.instance.findByType(CourseCardActionSlot)[0].props.cardId).toEqual(cardId);
           expect(el.instance.findByType(BeginCourseButton)[0].props.cardId).toEqual(cardId);
+        });
+        it('renders ViewCourseButton instead of BeginCourseButton when the certificate is earned', () => {
+          mockHooks({ isEarned: true });
+          render();
+          expect(el.instance.findByType(ViewCourseButton)[0].props.cardId).toEqual(cardId);
+          expect(el.instance.findByType(BeginCourseButton)).toHaveLength(0);
+        });
+        it('renders ViewCourseButton instead of BeginCourseButton when the grade is passing', () => {
+          mockHooks({ isPassing: true });
+          render();
+          expect(el.instance.findByType(ViewCourseButton)[0].props.cardId).toEqual(cardId);
         });
       });
       describe('active courses (started, and not archived)', () => {

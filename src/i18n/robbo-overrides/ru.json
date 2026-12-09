@@ -7,7 +7,7 @@
   "robbo.header.user.menuDropdownAria": "Дополнительные параметры",
   "robbo.header.user.dashboard": "Панель управления",
   "robbo.header.user.profile": "Профиль",
-  "robbo.header.user.account": "Учетная запись",
+  "robbo.header.user.account": "Учётная запись",
   "robbo.header.user.whatsNew": "Что нового",
   "robbo.header.user.signOut": "Выйти",
   "robbo.header.studio.label": "Студия",
@@ -56,5 +56,7 @@
   "learner-dash.unenrollConfirm.reasons.prereqs": "Не хватает знаний для этого курса",
   "learner-dash.unenrollConfirm.reasons.browse": "Хотелось только посмотреть материалы",
   "learner-dash.unenrollConfirm.reasons.quality": "Не устраивает качество материалов",
-  "robbo.unenrollSurvey.note": "Сохраняем только выбранную причину, без вашего имени."
+  "robbo.unenrollSurvey.note": "Сохраняем только выбранную причину, без вашего имени.",
+  "robbo.courseCard.banners.allDoneNotPassing": "Все задания выполнены, но оценки пока не хватает: для прохождения нужно {minPassingGrade} %.",
+  "learner-dash.courseCard.banners.viewGrades": "Посмотреть оценки."
 }

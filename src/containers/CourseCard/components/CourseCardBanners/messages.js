@@ -1,3 +1,4 @@
+// Modifications Copyright (C) 2026 Robbo. See NOTICE at repository root.
 import { defineMessages } from '@edx/frontend-platform/i18n';
 
 const messages = defineMessages({
@@ -65,6 +66,12 @@ const messages = defineMessages({
     id: 'learner-dash.courseCard.banners.goToCourseContent',
     description: 'Link to course home where the learner can request a certificate',
     defaultMessage: 'Go to course content.',
+  },
+  // Robbo: everything completed, grade still below the passing threshold.
+  allDoneNotPassing: {
+    id: 'robbo.courseCard.banners.allDoneNotPassing',
+    description: 'Banner when the learner completed all course content but the grade is below the passing grade',
+    defaultMessage: 'All activities are done, but your grade is still below the {minPassingGrade}\u200f% needed to pass.',
   },
   certMinGrade: {
     id: 'learner-dash.courseCard.banners.certMinGrade',

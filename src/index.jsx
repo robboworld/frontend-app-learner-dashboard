@@ -21,6 +21,7 @@ import {
   subscribe,
   mergeConfig,
 } from '@edx/frontend-platform';
+import { getLocale } from '@edx/frontend-platform/i18n';
 
 import { configuration } from './config';
 
@@ -77,6 +78,8 @@ const initYandexMetrika = () => {
 initRobboErrors({ app: 'learner-dashboard' });
 
 subscribe(APP_READY, () => {
+  // index.html ships lang="en-us"; screen readers and browser translation need the real UI language.
+  document.documentElement.lang = getLocale();
   initYandexMetrika();
   const root = createRoot(document.getElementById('root'));
 

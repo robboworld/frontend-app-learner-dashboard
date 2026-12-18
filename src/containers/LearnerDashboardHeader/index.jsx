@@ -6,7 +6,9 @@ import { sendTrackEvent } from '@edx/frontend-platform/analytics';
 import MasqueradeBar from 'containers/MasqueradeBar';
 import { RobboHeader, getCatalogUrl } from 'robbo-layout';
 import { markNavigatingAway } from 'data/navigationAway';
-import { appName, categories, eventNames, linkNames } from 'tracking/constants';
+import {
+  appName, categories, eventNames, linkNames,
+} from 'tracking/constants';
 
 import ConfirmEmailBanner from './ConfirmEmailBanner';
 

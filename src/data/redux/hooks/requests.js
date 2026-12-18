@@ -42,7 +42,8 @@ export const isRequestCancellation = (error) => {
   if (error.name === 'AbortError' || error.name === 'CanceledError') {
     return true;
   }
-  if (error.__CANCEL__) {
+  const { __CANCEL__: isCanceled } = error;
+  if (isCanceled) {
     return true;
   }
   if (typeof error.message === 'string' && /abort|cancel/i.test(error.message)) {

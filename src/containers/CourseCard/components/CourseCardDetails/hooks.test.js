@@ -47,7 +47,9 @@ describe('CourseCardDetails hooks', () => {
       canChange: false,
       hasSessions: false,
     };
-    const runHook = ({ provider = {}, entitlement = {}, enrollment = {}, courseRun = {} }) => {
+    const runHook = ({
+      provider = {}, entitlement = {}, enrollment = {}, courseRun = {},
+    }) => {
       jest.spyOn(hooks, hookKeys.useAccessMessage)
         .mockImplementationOnce(mockAccessMessage);
       reduxHooks.useCardProviderData.mockReturnValueOnce({
